@@ -42,7 +42,10 @@
             <router-link to="/books" class="btn btn-amber rounded-pill px-4 py-2 fw-bold d-inline-flex align-items-center gap-2 shadow-xs">
               <i class="bi bi-grid-fill"></i> Duyệt Toàn Bộ Tủ Sách
             </router-link>
-            <router-link v-if="authStore.isAuthenticated" to="/history" class="btn btn-outline-navy rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
+            <router-link v-if="authStore.isAdmin" to="/admin" class="btn btn-outline-navy rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
+              <i class="bi bi-shield-lock"></i> Trang quản trị
+            </router-link>
+            <router-link v-else-if="authStore.isAuthenticated" to="/history" class="btn btn-outline-navy rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
               <i class="bi bi-clock-history"></i> Lịch sử mượn
             </router-link>
             <router-link v-else to="/register" class="btn btn-outline-navy rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
@@ -52,25 +55,25 @@
         </div>
 
         <!-- Right Asymmetric Navy Showcase -->
-        <div class="col-12 col-lg-5 hero-showcase p-4 p-md-5 text-white d-flex flex-column justify-content-between">
-          <div>
-            <div class="d-flex align-items-center justify-content-between mb-3">
+        <div class="col-12 col-lg-5 hero-showcase p-4 p-md-5 text-white d-flex flex-column justify-content-between min-w-0 overflow-hidden">
+          <div class="min-w-0 w-100">
+            <div class="d-flex align-items-center justify-content-between mb-3 gap-2">
               <span class="text-uppercase fw-bold" style="font-size: 10px; letter-spacing: 0.14em; color: #F59E0B;">
                 Sách Đáng Chú Ý
               </span>
-              <span class="badge bg-white bg-opacity-10 text-white rounded-pill px-2.5 py-1" style="font-size: 11px;">
+              <span class="badge bg-white bg-opacity-10 text-white rounded-pill px-2.5 py-1 flex-shrink-0" style="font-size: 11px;">
                 Cập nhật liên tục
               </span>
             </div>
 
-            <div v-if="spotlightBooks.length > 0" class="d-flex flex-column gap-2.5">
+            <div v-if="spotlightBooks.length > 0" class="d-flex flex-column gap-2.5 min-w-0">
               <div
                 v-for="(item, idx) in spotlightBooks"
                 :key="item._id"
                 @click="$router.push(`/books/${item._id}`)"
-                class="spotlight-item d-flex align-items-center gap-3 p-2.5 rounded-3 cursor-pointer"
+                class="spotlight-item d-flex align-items-center gap-2.5 p-2.5 rounded-3 cursor-pointer min-w-0 w-100 overflow-hidden"
               >
-                <span class="fw-bold font-mono text-warning" style="font-size: 12px; width: 22px;">0{{ idx + 1 }}</span>
+                <span class="fw-bold font-mono text-warning flex-shrink-0" style="font-size: 12px; width: 20px;">0{{ idx + 1 }}</span>
                 <img
                   :src="getImageUrl(item.hinhAnh)"
                   class="rounded-2 flex-shrink-0 bg-white"
@@ -78,11 +81,11 @@
                   @error="handleImageError"
                   :alt="item.tenSach"
                 />
-                <div class="min-w-0 flex-grow-1">
-                  <div class="fw-bold text-white text-truncate small">{{ item.tenSach }}</div>
-                  <div class="text-white-50 text-truncate" style="font-size: 11px;">{{ item.tacGia }}</div>
+                <div class="min-w-0 flex-grow-1 overflow-hidden">
+                  <div class="fw-bold text-white text-truncate small" :title="item.tenSach">{{ item.tenSach }}</div>
+                  <div class="text-white-50 text-truncate" style="font-size: 11px;" :title="item.tacGia">{{ item.tacGia }}</div>
                 </div>
-                <span class="badge rounded-pill" :class="item.soQuyenHienTai > 0 ? 'bg-success bg-opacity-25 text-white' : 'bg-danger bg-opacity-50 text-white'" style="font-size: 10px;">
+                <span class="badge rounded-pill flex-shrink-0 px-2 py-1" :class="item.soQuyenHienTai > 0 ? 'bg-success bg-opacity-25 text-white' : 'bg-danger bg-opacity-50 text-white'" style="font-size: 10px;">
                   {{ item.soQuyenHienTai > 0 ? `Còn ${item.soQuyenHienTai}` : 'Hết' }}
                 </span>
               </div>
