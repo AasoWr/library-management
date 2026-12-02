@@ -1,232 +1,260 @@
 <template>
-  <div class="home-page pb-5">
-    <!-- HERO BANNER -->
-    <div class="hero-banner row align-items-center rounded-4 p-5 shadow overflow-hidden position-relative mb-5">
-      <!-- Blobs -->
-      <div class="position-absolute rounded-circle" style="width:320px;height:320px;background:rgba(200,109,59,0.08);filter:blur(80px);right:-60px;top:-60px;z-index:1;pointer-events:none;"></div>
-      <div class="position-absolute rounded-circle" style="width:420px;height:420px;background:rgba(255,255,255,0.03);filter:blur(100px);left:-80px;bottom:-80px;z-index:1;pointer-events:none;"></div>
-
-      <div class="col-12 col-md-7 position-relative" style="z-index:2;">
-        <!-- Welcome badge -->
-        <span v-if="authStore.isAuthenticated" class="badge rounded-pill px-3 py-2 mb-4 d-inline-flex align-items-center gap-2 text-white border border-white border-opacity-25" style="background:rgba(255,255,255,0.12);font-size:12px;">
-          <span class="rounded-circle bg-amber d-inline-block" style="width:7px;height:7px;"></span>
-          Chào mừng trở lại, {{ authStore.user?.ten || authStore.user?.hoTenNV }}! 👋
-        </span>
-        <span v-else class="badge rounded-pill px-3 py-2 mb-4 d-inline-flex align-items-center gap-2 bg-amber text-white" style="font-size:12px;">
-          <i class="bi bi-stars"></i> Thư Viện Thế Hệ Mới
-        </span>
-
-        <h1 class="display-4 fw-black text-white mb-3 font-serif" style="line-height:1.15;letter-spacing:-0.02em;">
-          KHO TRI THỨC<br><span style="color:#E8C49A;">KHÔNG GIỚI HẠN</span>
-        </h1>
-        <p class="text-white mb-4" style="max-width:520px;font-size:15px;line-height:1.75;opacity:0.8;">
-          BookVault — nơi hội tụ hàng ngàn đầu sách tinh chọn. Mượn sách trực tuyến 24/7, quản lý thông minh, trải nghiệm đọc sách tiện lợi hơn bao giờ hết.
-        </p>
-
-        <div class="d-flex flex-wrap gap-3">
-          <button @click="goToCatalog" class="btn btn-amber rounded-pill px-4 py-2 fw-bold d-flex align-items-center gap-2 shadow">
-            <i class="bi bi-journals"></i> Khám Phá Ngay
-          </button>
-          <router-link v-if="authStore.isAuthenticated" to="/history" class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold d-flex align-items-center gap-2">
-            <i class="bi bi-clock-history"></i> Lịch sử mượn
-          </router-link>
-          <router-link v-else to="/register" class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold d-flex align-items-center gap-2">
-            <i class="bi bi-person-plus"></i> Đăng ký miễn phí
-          </router-link>
-        </div>
-      </div>
-
-      <!-- Right visual card -->
-      <div class="col-12 col-md-5 d-none d-md-flex align-items-center justify-content-center position-relative" style="z-index:2;">
-        <div class="glass-stat-card rounded-4 p-4 text-white text-center animate-floating shadow-lg">
-          <div class="rounded-3 mx-auto mb-3 d-flex align-items-center justify-content-center bg-amber" style="width:56px;height:56px;">
-            <i class="bi bi-book-half fs-2"></i>
+  <div class="home-page pb-4 text-start">
+    <!-- SPLIT EDITORIAL HERO -->
+    <section class="hero-editorial rounded-4 border border-warm bg-white shadow-editorial overflow-hidden mb-5">
+      <div class="row g-0 align-items-stretch">
+        <!-- Left Typographic & Search Column -->
+        <div class="col-12 col-lg-7 p-4 p-md-5 d-flex flex-column justify-content-center">
+          <div class="mb-3">
+            <span v-if="authStore.isAuthenticated" class="badge rounded-pill px-3 py-2 bg-amber-soft text-amber fw-bold d-inline-flex align-items-center gap-2" style="font-size: 12px;">
+              <i class="bi bi-person-check-fill"></i>
+              Xin chào, {{ authStore.user?.ten || authStore.user?.hoTenNV }}
+            </span>
+            <span v-else class="badge rounded-pill px-3 py-2 bg-navy-soft text-navy fw-bold d-inline-flex align-items-center gap-2" style="font-size: 12px;">
+              <i class="bi bi-journal-bookmark-fill text-amber"></i> Nền Tảng Thư Viện Số BookVault
+            </span>
           </div>
-          <h4 class="fw-bold font-serif mb-0">BookVault</h4>
-          <p class="mb-3 text-uppercase" style="font-size:9px;letter-spacing:.15em;color:rgba(255,255,255,.65);">Thư Viện Số</p>
-          <hr style="border-color:rgba(255,255,255,.15);">
-          <div class="row g-0 small">
-            <div class="col-6 border-end border-white border-opacity-10 text-center">
-              <div class="fw-bold">24/7</div>
-              <div style="color:rgba(255,255,255,.6);font-size:10px;">Truy cập</div>
-            </div>
-            <div class="col-6 text-center">
-              <div class="fw-bold">Miễn phí</div>
-              <div style="color:rgba(255,255,255,.6);font-size:10px;">Thành viên</div>
-            </div>
+
+          <h1 class="display-5 font-serif fw-bold text-navy mb-3" style="line-height: 1.18;">
+            Không Gian Đọc Sách<br>
+            <span class="text-amber fst-italic">Mượn Trả Trực Tuyến</span>
+          </h1>
+          <p class="text-muted mb-4" style="max-width: 540px; font-size: 15px; line-height: 1.75;">
+            Tra cứu kho sách theo thời gian thực, đặt giữ sách chỉ với một chạm và theo dõi hạn trả, gia hạn hoàn toàn trực tuyến.
+          </p>
+
+          <!-- Integrated Hero Search -->
+          <form @submit.prevent="submitHeroSearch" class="hero-search-bar d-flex align-items-center p-1.5 rounded-3 border border-warm bg-ivory mb-4" style="max-width: 520px;">
+            <i class="bi bi-search text-muted ms-3 me-2"></i>
+            <input
+              type="text"
+              v-model="heroSearch"
+              class="form-control border-0 bg-transparent shadow-none"
+              placeholder="Tìm kiếm tên sách hoặc tác giả..."
+              style="font-size: 14px;"
+            />
+            <button type="submit" class="btn btn-navy rounded-2 px-4 py-2 fw-bold small flex-shrink-0">
+              Tra cứu
+            </button>
+          </form>
+
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <router-link to="/books" class="btn btn-amber rounded-pill px-4 py-2 fw-bold d-inline-flex align-items-center gap-2 shadow-xs">
+              <i class="bi bi-grid-fill"></i> Duyệt Toàn Bộ Tủ Sách
+            </router-link>
+            <router-link v-if="authStore.isAuthenticated" to="/history" class="btn btn-outline-navy rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
+              <i class="bi bi-clock-history"></i> Lịch sử mượn
+            </router-link>
+            <router-link v-else to="/register" class="btn btn-outline-navy rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
+              <i class="bi bi-person-plus"></i> Mở thẻ độc giả
+            </router-link>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- BENEFITS ROW -->
-    <div class="mb-5">
-      <div class="text-center mb-4">
-        <h3 class="fw-bold font-serif text-navy mb-1">Tại sao chọn BookVault?</h3>
-        <p class="text-muted" style="font-size:14px;">Hệ thống thư viện số tiện lợi và hiện đại nhất</p>
+        <!-- Right Asymmetric Navy Showcase -->
+        <div class="col-12 col-lg-5 hero-showcase p-4 p-md-5 text-white d-flex flex-column justify-content-between">
+          <div>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="text-uppercase fw-bold" style="font-size: 10px; letter-spacing: 0.14em; color: #F59E0B;">
+                Sách Đáng Chú Ý
+              </span>
+              <span class="badge bg-white bg-opacity-10 text-white rounded-pill px-2.5 py-1" style="font-size: 11px;">
+                Cập nhật liên tục
+              </span>
+            </div>
+
+            <div v-if="spotlightBooks.length > 0" class="d-flex flex-column gap-2.5">
+              <div
+                v-for="(item, idx) in spotlightBooks"
+                :key="item._id"
+                @click="$router.push(`/books/${item._id}`)"
+                class="spotlight-item d-flex align-items-center gap-3 p-2.5 rounded-3 cursor-pointer"
+              >
+                <span class="fw-bold font-mono text-warning" style="font-size: 12px; width: 22px;">0{{ idx + 1 }}</span>
+                <img
+                  :src="getImageUrl(item.hinhAnh)"
+                  class="rounded-2 flex-shrink-0 bg-white"
+                  style="width: 38px; height: 52px; object-fit: cover;"
+                  @error="handleImageError"
+                  :alt="item.tenSach"
+                />
+                <div class="min-w-0 flex-grow-1">
+                  <div class="fw-bold text-white text-truncate small">{{ item.tenSach }}</div>
+                  <div class="text-white-50 text-truncate" style="font-size: 11px;">{{ item.tacGia }}</div>
+                </div>
+                <span class="badge rounded-pill" :class="item.soQuyenHienTai > 0 ? 'bg-success bg-opacity-25 text-white' : 'bg-danger bg-opacity-50 text-white'" style="font-size: 10px;">
+                  {{ item.soQuyenHienTai > 0 ? `Còn ${item.soQuyenHienTai}` : 'Hết' }}
+                </span>
+              </div>
+            </div>
+            <div v-else class="py-4 text-center text-white-50 small">
+              Đang đồng bộ danh mục nổi bật...
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-top border-white border-opacity-10 d-flex justify-content-between align-items-center small">
+            <div>
+              <div class="fw-bold text-white">100 Điểm Uy Tín</div>
+              <div class="text-white-50" style="font-size: 11px;">Đánh giá minh bạch khi trả đúng hạn</div>
+            </div>
+            <i class="bi bi-shield-check fs-3 text-warning"></i>
+          </div>
+        </div>
       </div>
-      <div class="row g-4">
+    </section>
+
+    <!-- 3-STEP WORKFLOW STRIP -->
+    <section class="mb-5">
+      <div class="row g-3">
         <div class="col-12 col-md-4">
-          <div class="card border-warm shadow-sm rounded-4 p-4 text-center hover-lift bg-white h-100">
-            <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3 bg-amber-subtle text-amber" style="width:72px;height:72px;">
-              <i class="bi bi-clock-fill fs-2"></i>
+          <div class="bv-card p-4 h-100 d-flex align-items-start gap-3">
+            <span class="step-num font-serif fw-bold text-amber">01</span>
+            <div>
+              <h6 class="fw-bold text-navy mb-1">Tra Cứu Thời Gian Thực</h6>
+              <p class="text-muted small mb-0">Kiểm tra số lượng sách còn sẵn trên kệ và lọc nhanh theo nhà xuất bản trước khi đến thư viện.</p>
             </div>
-            <h5 class="fw-bold text-navy mb-2">Truy Cập 24/7</h5>
-            <p class="text-muted small mb-0">Mượn sách mọi lúc, mọi nơi — không giới hạn thời gian hay địa điểm.</p>
           </div>
         </div>
         <div class="col-12 col-md-4">
-          <div class="card border-warm shadow-sm rounded-4 p-4 text-center hover-lift bg-white h-100">
-            <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3 bg-navy-subtle text-navy" style="width:72px;height:72px;">
-              <i class="bi bi-bookmark-star-fill fs-2"></i>
+          <div class="bv-card p-4 h-100 d-flex align-items-start gap-3">
+            <span class="step-num font-serif fw-bold text-amber">02</span>
+            <div>
+              <h6 class="fw-bold text-navy mb-1">Giỏ Sách & Xét Duyệt</h6>
+              <p class="text-muted small mb-0">Chọn nhiều đầu sách vào giỏ mượn, gửi yêu cầu trực tuyến để thủ thư phê duyệt nhanh chóng.</p>
             </div>
-            <h5 class="fw-bold text-navy mb-2">Quản Lý Dễ Dàng</h5>
-            <p class="text-muted small mb-0">Theo dõi lịch sử mượn, hạn trả và gia hạn trực tuyến ngay từ điện thoại.</p>
           </div>
         </div>
         <div class="col-12 col-md-4">
-          <div class="card border-warm shadow-sm rounded-4 p-4 text-center hover-lift bg-white h-100">
-            <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width:72px;height:72px;background:rgba(22,163,74,.1);color:#16a34a;">
-              <i class="bi bi-shield-fill-check fs-2"></i>
+          <div class="bv-card p-4 h-100 d-flex align-items-start gap-3">
+            <span class="step-num font-serif fw-bold text-amber">03</span>
+            <div>
+              <h6 class="fw-bold text-navy mb-1">Gia Hạn & Điểm Uy Tín</h6>
+              <p class="text-muted small mb-0">Theo dõi hạn trả, gửi yêu cầu gia hạn trực tuyến và tích lũy điểm uy tín cá nhân.</p>
             </div>
-            <h5 class="fw-bold text-navy mb-2">An Toàn & Tin Cậy</h5>
-            <p class="text-muted small mb-0">Bảo mật thông tin, hệ thống điểm uy tín minh bạch cho từng độc giả.</p>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- NEW BOOKS SECTION -->
-    <div class="mb-5">
+    <!-- NEW ARRIVALS -->
+    <section>
       <div class="d-flex justify-content-between align-items-end mb-4 pb-2 border-bottom border-warm">
-        <h4 class="fw-bold text-navy font-serif border-start border-4 border-amber ps-3 mb-0">
-          Sách Mới Nhất
-        </h4>
-        <router-link to="/books" class="text-amber small fw-bold text-decoration-none d-flex align-items-center gap-1">
+        <div>
+          <span class="text-amber fw-bold text-uppercase" style="font-size: 11px; letter-spacing: 0.1em;">Cập nhật mới</span>
+          <h4 class="fw-bold text-navy font-serif mb-0 mt-1">Tủ Sách Mới Tiếp Nhận</h4>
+        </div>
+        <router-link to="/books" class="btn btn-sm btn-outline-navy rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-1">
           Xem tất cả <i class="bi bi-arrow-right"></i>
         </router-link>
       </div>
 
-      <div v-if="isLoading" class="text-center py-5">
-        <div class="spinner-border text-navy" role="status" style="color:#1E3A5F!important;">
-          <span class="visually-hidden">Loading...</span>
-        </div>
-        <p class="mt-3 text-muted small fw-semibold">Đang tải dữ liệu thư viện...</p>
+      <div v-if="isLoading" class="text-center py-5 bv-card">
+        <div class="spinner-border text-navy" role="status"></div>
+        <p class="mt-3 text-muted small fw-semibold mb-0">Đang tải dữ liệu thư viện...</p>
       </div>
 
-      <div v-else-if="recentBooks.length === 0" class="text-center py-5 text-muted small border border-warm rounded-4 bg-ivory">
+      <div v-else-if="recentBooks.length === 0" class="text-center py-5 text-muted small bv-card">
         Chưa có sách nào khả dụng trong hệ thống.
       </div>
 
-      <div v-else class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-4">
+      <div v-else class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-3 g-md-4">
         <div v-for="book in recentBooks" :key="book._id" class="col">
-          <div class="card h-100 border-warm shadow-sm rounded-4 overflow-hidden position-relative hover-lift cursor-pointer bg-white book-card"
+          <div class="card h-100 border-warm shadow-xs rounded-4 overflow-hidden hover-lift cursor-pointer bg-white book-card"
                @click="$router.push(`/books/${book._id}`)">
-            <!-- Cover -->
-            <div class="d-flex align-items-center justify-content-center bg-ivory position-relative overflow-hidden" style="height:200px;">
-              <img :src="getImageUrl(book.hinhAnh)" class="img-fluid book-cover-img" :alt="book.tenSach" @error="handleImageError">
-              <!-- Hover overlay -->
-              <div class="book-hover-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
-                <span class="btn btn-light btn-sm rounded-pill fw-bold px-3 py-1 d-flex align-items-center gap-1 shadow" style="font-size:11px;color:#1E3A5F;">
-                  <i class="bi bi-eye-fill"></i> Chi Tiết
+            <div class="d-flex align-items-center justify-content-center bg-ivory position-relative overflow-hidden p-3" style="height: 205px;">
+              <img :src="getImageUrl(book.hinhAnh)" class="img-fluid book-cover-img rounded-2 shadow-xs" :alt="book.tenSach" @error="handleImageError">
+              <div class="position-absolute" style="top: 10px; right: 10px;">
+                <span v-if="book.soQuyenHienTai > 0" class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2" style="font-size: 10px;">
+                  Còn {{ book.soQuyenHienTai }}
+                </span>
+                <span v-else class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2" style="font-size: 10px;">
+                  Hết sách
                 </span>
               </div>
-              <!-- Status badge -->
-              <div class="position-absolute" style="top:8px;right:8px;z-index:5;">
-                <span v-if="book.soQuyenHienTai > 0" class="badge bg-success-subtle text-success border border-success-subtle rounded px-2" style="font-size:9px;">Còn sách</span>
-                <span v-else class="badge bg-danger-subtle text-danger border border-danger-subtle rounded px-2" style="font-size:9px;">Hết sách</span>
-              </div>
             </div>
-            <!-- Info -->
             <div class="card-body p-3 d-flex flex-column">
-              <h6 class="fw-bold text-navy mb-1 text-truncate book-title-hover" :title="book.tenSach" style="font-size:13px;">{{ book.tenSach }}</h6>
-              <div class="text-muted text-truncate mb-2" style="font-size:11px;">{{ book.tacGia }}</div>
+              <div class="text-muted text-truncate mb-1" style="font-size: 10px; font-weight: 700;">
+                {{ book.maNXB?.tenNXB || 'BookVault' }}
+              </div>
+              <h6 class="fw-bold text-navy mb-1 text-line-clamp-2 book-title-hover" :title="book.tenSach" style="font-size: 13px; min-height: 36px;">
+                {{ book.tenSach }}
+              </h6>
+              <div class="text-muted text-truncate mb-2" style="font-size: 11px;">{{ book.tacGia }}</div>
               <div class="mt-auto pt-2 border-top border-warm d-flex align-items-center justify-content-between">
-                <span class="fw-bold" style="font-size:11px;color:#C86D3B;">{{ formatPrice(book.donGia) }}đ</span>
-                <span class="text-muted" style="font-size:10px;">{{ book.namXuatBan }}</span>
+                <span class="fw-bold text-amber" style="font-size: 12px;">{{ formatCurrency(book.donGia) }}</span>
+                <span class="text-muted" style="font-size: 11px;">{{ book.namXuatBan || '' }}</span>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../../store/auth.store';
 import api from '../../services/api';
+import { getImageUrl, handleImageError, formatCurrency } from '../../utils/formatters';
 
 const router = useRouter();
 const authStore = useAuthStore();
 const recentBooks = ref([]);
 const isLoading = ref(true);
+const heroSearch = ref('');
+
+const spotlightBooks = computed(() => recentBooks.value.slice(0, 3));
 
 const fetchRecentBooks = async () => {
-    isLoading.value = true;
-    try {
-        const res = await api.get('/books', { params: { limit: 10 } });
-        const all = res.data?.data?.books || res.data?.data || res.data || [];
-        recentBooks.value = Array.isArray(all) ? all.slice(0, 10) : [];
-    } catch (e) {
-        recentBooks.value = [];
-    } finally {
-        isLoading.value = false;
-    }
+  isLoading.value = true;
+  try {
+    const res = await api.get('/books', { params: { limit: 10 } });
+    const all = res.data?.data?.books || res.data?.data || res.data || [];
+    recentBooks.value = Array.isArray(all) ? all.slice(0, 10) : [];
+  } catch (e) {
+    recentBooks.value = [];
+  } finally {
+    isLoading.value = false;
+  }
 };
 
-const formatPrice = (val) => (!val ? '0' : val.toLocaleString('vi-VN'));
-const goToCatalog = () => router.push('/books');
-
-const defaultImage = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2250%22%20height%3D%2270%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2250%22%20height%3D%2270%22%20fill%3D%22%23E8E3D9%22%2F%3E%3Ctext%20x%3D%2225%22%20y%3D%2238%22%20text-anchor%3D%22middle%22%20fill%3D%22%231E3A5F%22%20font-size%3D%228%22%3ENo%20img%3C%2Ftext%3E%3C%2Fsvg%3E';
-const getImageUrl = (path) => {
-    if (!path) return defaultImage;
-    if (path.startsWith('http') || path.startsWith('data:')) return path;
-    return (path.startsWith('/') ? 'http://localhost:3000' : 'http://localhost:3000/') + path;
+const submitHeroSearch = () => {
+  const q = heroSearch.value.trim();
+  router.push({ path: '/books', query: q ? { search: q } : {} });
 };
-const handleImageError = (e) => { e.target.src = defaultImage; e.target.onerror = null; };
 
 onMounted(fetchRecentBooks);
 </script>
 
 <style scoped>
-.hero-banner {
-  background: linear-gradient(135deg, #142844 0%, #1E3A5F 60%, #2a4d7a 100%);
+.hero-showcase {
+  background: linear-gradient(155deg, #142844 0%, #1E3A5F 68%, #294A75 100%);
 }
-.glass-stat-card {
-  width: 240px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
-  backdrop-filter: blur(16px);
+.spotlight-item {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
-.bg-amber { background-color: #C86D3B !important; }
-.bg-amber-subtle { background-color: rgba(200,109,59,0.1) !important; }
-.bg-navy-subtle { background-color: rgba(30,58,95,0.1) !important; }
-.text-amber { color: #C86D3B !important; }
-.text-navy { color: #1E3A5F !important; }
-.font-serif { font-family: 'Lora', Georgia, serif !important; }
-.border-warm { border-color: #E8E3D9 !important; }
-.bg-ivory { background-color: #FAF8F4 !important; }
-.btn-amber { background-color: #C86D3B; border: none; color: #fff; transition: all .2s; }
-.btn-amber:hover { background-color: #a85a2f; color: #fff; }
-
-.book-card { transition: transform .2s ease, box-shadow .2s ease; }
-.book-cover-img { height: 100%; object-fit: contain; transition: transform .3s ease; }
-.book-hover-overlay { background: rgba(20,40,68,.6); opacity: 0; transition: opacity .3s; }
-.book-card:hover .book-hover-overlay { opacity: 1; }
-.book-card:hover .book-cover-img { transform: scale(1.05); }
-.book-title-hover:hover { color: #C86D3B !important; }
-
-.hover-lift { transition: transform .25s ease, box-shadow .25s ease; }
-.hover-lift:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,.08) !important; }
-.cursor-pointer { cursor: pointer; }
-.fw-black { font-weight: 900; }
-
-@keyframes floating {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+.spotlight-item:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateX(4px);
 }
-.animate-floating { animation: floating 4s ease-in-out infinite; }
+.step-num {
+  font-size: 28px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.book-cover-img {
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+.book-card:hover .book-cover-img {
+  transform: scale(1.05);
+}
+.book-card:hover .book-title-hover {
+  color: #C86D3B !important;
+}
 </style>

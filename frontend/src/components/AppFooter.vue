@@ -2,10 +2,10 @@
   <footer class="bv-footer text-white pt-5 pb-4 mt-auto">
     <div class="container px-3 px-lg-4" style="max-width: 1240px;">
       <div class="row g-4 pb-4 border-bottom border-white border-opacity-10 text-start">
-        <!-- Col 1: Brand -->
+        <!-- Brand -->
         <div class="col-12 col-md-5">
           <div class="d-flex align-items-center gap-2 mb-3">
-            <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; background-color: #C86D3B;">
+            <div class="rounded-3 d-flex align-items-center justify-content-center bg-amber" style="width: 36px; height: 36px;">
               <i class="bi bi-journal-richtext text-white fs-5"></i>
             </div>
             <span class="font-serif fw-bold fs-5 text-white">BookVault</span>
@@ -15,7 +15,7 @@
           </p>
         </div>
 
-        <!-- Col 2: Links -->
+        <!-- Links -->
         <div class="col-6 col-md-3">
           <h6 class="fw-bold text-uppercase mb-3" style="font-size: 11px; letter-spacing: 0.1em; color: #F59E0B;">Khám Phá</h6>
           <ul class="list-unstyled d-flex flex-column gap-2 small mb-0">
@@ -25,7 +25,7 @@
           </ul>
         </div>
 
-        <!-- Col 3: Info -->
+        <!-- Service Info -->
         <div class="col-6 col-md-4">
           <h6 class="fw-bold text-uppercase mb-3" style="font-size: 11px; letter-spacing: 0.1em; color: #F59E0B;">Thông Tin Phục Vụ</h6>
           <ul class="list-unstyled d-flex flex-column gap-2 small text-white-50 mb-0">
@@ -37,8 +37,8 @@
       </div>
 
       <div class="pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-white-50">
-        <span>&copy; 2026 BookVault Library System. All rights reserved.</span>
-        <span>Nền tảng Quản lý Mượn Trả Sách Trực Tuyến</span>
+        <span>&copy; 2026 BookVault — Trần Nhật Quan (B2306575)</span>
+        <span>Đồ án Phát triển Ứng dụng Web</span>
       </div>
     </div>
   </footer>
@@ -46,7 +46,7 @@
 
 <style scoped>
 .bv-footer {
-  background-color: #14253D !important;
+  background-color: #0F1D32 !important;
   border-top: 3px solid #C86D3B;
 }
 .footer-link {

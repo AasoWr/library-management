@@ -1,8 +1,8 @@
 <template>
-  <div class="d-flex flex-column min-vh-100 bg-ivory text-dark">
+  <div class="d-flex flex-column min-vh-100 bg-ivory text-ink">
     <AppHeader />
 
-    <main class="flex-grow-1 container py-4 py-lg-5 mx-auto" style="max-width: 1240px;">
+    <main class="flex-grow-1 container py-4 py-lg-5 px-3 px-lg-4 mx-auto" style="max-width: 1240px;">
       <router-view v-slot="{ Component }">
         <transition name="fade" mode="out-in">
           <component :is="Component" />
